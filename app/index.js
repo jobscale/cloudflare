@@ -67,7 +67,7 @@ const usage = (env = process.env) => {
   const lines = japanese ? [
     '使い方:',
     '  app/index.js zones',
-    '  app/index.js list   <zone> [--type A] [--name www.example.com]',
+    '  app/index.js list   <zone> [--type A] [--name www.example.com] [--json]',
     '  app/index.js get    <zone> <recordId>',
     '  app/index.js create <zone> <type> <name> <content> [--ttl 120] [--proxied] [--priority 10] [--comment text]',
     '  app/index.js upsert <zone> <type> <name> <content> [--ttl 120] [--proxied|--no-proxied] [--priority 10] [--comment text]',
@@ -81,7 +81,7 @@ const usage = (env = process.env) => {
   ] : [
     'Usage:',
     '  app/index.js zones',
-    '  app/index.js list   <zone> [--type A] [--name www.example.com]',
+    '  app/index.js list   <zone> [--type A] [--name www.example.com] [--json]',
     '  app/index.js get    <zone> <recordId>',
     '  app/index.js create <zone> <type> <name> <content> [--ttl 120] [--proxied] [--priority 10] [--comment text]',
     '  app/index.js upsert <zone> <type> <name> <content> [--ttl 120] [--proxied|--no-proxied] [--priority 10] [--comment text]',
@@ -121,9 +121,9 @@ const outJson = data => {
 };
 
 const main = async (env = process.env) => {
-  logger.info(formatTimestamp({ tz: env.TZ }));
-  await authorization();
   const { positional: [cmd, zone, ...args], opts } = parseArgs(process.argv.slice(2));
+  if (opts.json !== true) logger.info(formatTimestamp({ tz: env.TZ }));
+  await authorization();
   if (!cmd || cmd === 'help' || opts.help) usage();
   const cf = new Cloudflare();
   const json = opts.json === true;

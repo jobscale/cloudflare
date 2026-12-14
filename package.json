@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "cloudflare-dns",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "cloudflare-dns",
   "author": "jobscale <jobscale@users.noreply.github.com>",
   "license": "MIT",
@@ -17,12 +17,12 @@
   "dependencies": {
     "@jobscale/create-logger": "^1.0.5",
     "@jobscale/timestamp": "^0.0.8",
-    "cloudflare": "^7.3.0"
+    "cloudflare": "^7.5.0"
   },
   "devDependencies": {
     "@jobscale/eslint-plugin-standard": "^0.1.4",
-    "eslint": "^10.11.0",
-    "eslint-plugin-jest": "^29.16.6",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jest": "^29.17.5",
     "pre-commit": "^2.0.0"
   }
 }
