@@ -56,6 +56,11 @@ const printRecords = records => {
   })));
 };
 
+const printRecordInfo = (record, note = '') => {
+  const { type, name, content } = record;
+  logger.info({ type, name, content }, note);
+};
+
 const usage = (env = process.env) => {
   const locale = env.LC_ALL || env.LC_MESSAGES || env.LANG || '';
   const japanese = /^ja_JP(?:[.@]|$)/i.test(locale);
@@ -152,7 +157,11 @@ const main = async (env = process.env) => {
     return outJson(await cf.update(zone, args[0], record));
   }
   case 'delete': {
-    if (args.length === 1) return outJson(await cf.delete(zone, args[0]));
+    if (args.length === 1) {
+      const record = await cf.get(zone, args[0]);
+      await cf.delete(zone, args[0]);
+      return printRecordInfo(record, '[DELETED]');
+    }
     if (args.length !== 2
       || opts.content !== undefined && typeof opts.content !== 'string'
       || opts.max !== undefined && !/^[1-9]\d*$/.test(String(opts.max))) usage();
@@ -166,11 +175,11 @@ const main = async (env = process.env) => {
     if (records.length > max) {
       return logger.warn(`Warning: found ${records.length} matching records, exceeding --max ${max}; no records were deleted.`);
     }
-    const deleted = [];
     for (const record of records) {
-      deleted.push(await cf.delete(zone, record.id));
+      await cf.delete(zone, record.id);
+      printRecordInfo(record, '[DELETED]');
     }
-    return outJson(deleted);
+    return null;
   }
   case 'export':
     return process.stdout.write(await cf.export(zone));
